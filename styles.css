@@ -365,6 +365,19 @@ summary:focus-visible {
   padding: clamp(2.1rem, 4.7vw, 3.6rem) 0;
 }
 
+/* Match Downloads at section boundaries without changing page-edge padding. */
+#main-content {
+  --section-boundary-padding: clamp(1.05rem, 2.35vw, 1.8rem);
+}
+
+#main-content > :is(.hero, .content-section) + .content-section {
+  padding-block-start: var(--section-boundary-padding);
+}
+
+#main-content > :is(.hero, .content-section):has(+ .content-section) {
+  padding-block-end: var(--section-boundary-padding);
+}
+
 .section.alternate,
 .content-section.alternate {
   background: var(--surface-alt);
@@ -793,6 +806,10 @@ pre {
   .section,
   .content-section {
     padding: 2.25rem 0;
+  }
+
+  #main-content {
+    --section-boundary-padding: 1.125rem;
   }
 
   .utility-inner {
